@@ -54,6 +54,7 @@ func handleInitClash(params *InitParams) bool {
 	sdkVersion.Store(int32(params.Version))
 	constant.SetHomeDir(params.HomeDir)
 	initOwnership(params.HomeDir)
+	initTailscale(params.DeviceName)
 	isInit.Store(true)
 	return true
 }
@@ -98,6 +99,7 @@ func handleShutdown() bool {
 	isRunning.Store(false)
 	listener.StopListener()
 	updater.StopGeoUpdater()
+	shutdownTailscale()
 	executor.Shutdown()
 	currentConfig = nil
 	isInit.Store(false)

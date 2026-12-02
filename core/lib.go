@@ -284,6 +284,7 @@ func (response MethodResponse) send() {
 }
 
 func init() {
+	flushTailnetDNSCache = dns.FlushCacheWithDefaultResolver
 	registerMethod(updateDnsMethod, withArguments(func(value *string, response MethodResponse) {
 		handleUpdateDns(*value)
 		response.success(true)

@@ -74,9 +74,7 @@ class _HomeShell extends ConsumerWidget {
     final floating = ref.watch(
       appSettingProvider.select((state) => state.floatingNavigationBar),
     );
-    final hasProfile = ref.watch(
-      profilesProvider.select((profiles) => profiles.isNotEmpty),
-    );
+    final showVpnControl = ref.watch(vpnControlVisibleProvider);
     final isDashboard = ref.watch(
       currentPageLabelProvider.select((label) => label == PageLabel.dashboard),
     );
@@ -117,7 +115,7 @@ class _HomeShell extends ConsumerWidget {
                         onSelected: (index) {
                           _handleToPage(navigationItems[index].label, ref);
                         },
-                        trailing: hasProfile && isDashboard
+                        trailing: showVpnControl && isDashboard
                             ? const StartButton()
                             : null,
                       ),

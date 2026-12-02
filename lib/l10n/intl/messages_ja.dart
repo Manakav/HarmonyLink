@@ -1221,6 +1221,64 @@ class MessageLookup extends MessageLookupByLibrary {
     "systemProxy": MessageLookupByLibrary.simpleMessage("システムプロキシ"),
     "tab": MessageLookupByLibrary.simpleMessage("タブ"),
     "tabAnimation": MessageLookupByLibrary.simpleMessage("タブアニメーション"),
+    "tailscaleAddresses": MessageLookupByLibrary.simpleMessage(
+      "Tailscale アドレス",
+    ),
+    "tailscaleAuthKey": MessageLookupByLibrary.simpleMessage("Auth Key でサインイン"),
+    "tailscaleBrowserLogin": MessageLookupByLibrary.simpleMessage(
+      "ブラウザーでサインイン",
+    ),
+    "tailscaleConnected": MessageLookupByLibrary.simpleMessage("Tailnet に接続済み"),
+    "tailscaleConnecting": MessageLookupByLibrary.simpleMessage("接続中…"),
+    "tailscaleConnection": MessageLookupByLibrary.simpleMessage("接続"),
+    "tailscaleControlServer": MessageLookupByLibrary.simpleMessage(
+      "コントロールサーバー",
+    ),
+    "tailscaleDevices": MessageLookupByLibrary.simpleMessage("Tailnet のデバイス"),
+    "tailscaleDisabled": MessageLookupByLibrary.simpleMessage("無効"),
+    "tailscaleEnable": MessageLookupByLibrary.simpleMessage("Tailscale を有効にする"),
+    "tailscaleExitNode": MessageLookupByLibrary.simpleMessage("出口ノード"),
+    "tailscaleExitNodeHint": MessageLookupByLibrary.simpleMessage(
+      "最終ルールに到達した通信は選択した出口ノードを使用します。",
+    ),
+    "tailscaleHostname": MessageLookupByLibrary.simpleMessage("デバイス名"),
+    "tailscaleInvalidHostname": MessageLookupByLibrary.simpleMessage(
+      "英数字またはハイフンを1〜63文字使い、先頭と末尾は英数字にしてください。",
+    ),
+    "tailscaleInvalidUrl": MessageLookupByLibrary.simpleMessage(
+      "有効な HTTPS URL を入力してください",
+    ),
+    "tailscaleLoginPending": MessageLookupByLibrary.simpleMessage(
+      "サインインリンクを待っています。ネットワークを確認して再試行してください。",
+    ),
+    "tailscaleLogout": MessageLookupByLibrary.simpleMessage("サインアウト"),
+    "tailscaleLogoutDescription": MessageLookupByLibrary.simpleMessage(
+      "このデバイスを Tailnet から切断します。",
+    ),
+    "tailscaleMachineName": MessageLookupByLibrary.simpleMessage(
+      "Tailnet 内の名前",
+    ),
+    "tailscaleNeedsApproval": MessageLookupByLibrary.simpleMessage("デバイスの承認待ち"),
+    "tailscaleNeedsLogin": MessageLookupByLibrary.simpleMessage("サインインが必要"),
+    "tailscaleNoDevices": MessageLookupByLibrary.simpleMessage(
+      "表示できるデバイスがありません",
+    ),
+    "tailscaleNoExitNode": MessageLookupByLibrary.simpleMessage("なし"),
+    "tailscaleOffline": MessageLookupByLibrary.simpleMessage("オフライン"),
+    "tailscaleOnline": MessageLookupByLibrary.simpleMessage("オンライン"),
+    "tailscalePolicyConflict": MessageLookupByLibrary.simpleMessage(
+      "このプロファイルには TAILSCALE ポリシーがあります",
+    ),
+    "tailscaleRequestFailed": MessageLookupByLibrary.simpleMessage(
+      "Tailscale の操作に失敗しました",
+    ),
+    "tailscaleRouteModeHint": MessageLookupByLibrary.simpleMessage(
+      "VPN がオンでルールモードのときに適用されます。",
+    ),
+    "tailscaleRouting": MessageLookupByLibrary.simpleMessage("ルーティング"),
+    "tailscaleSubnetRoutes": MessageLookupByLibrary.simpleMessage(
+      "通知されたサブネットルートを受け入れる",
+    ),
     "tapToAuthorize": MessageLookupByLibrary.simpleMessage("タップして許可"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP同時接続"),
     "testInterval": MessageLookupByLibrary.simpleMessage("テスト間隔"),

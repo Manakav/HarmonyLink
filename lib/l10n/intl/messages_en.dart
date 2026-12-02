@@ -733,9 +733,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "inputRuleContent": MessageLookupByLibrary.simpleMessage(
       "Enter the rule content",
     ),
-    "installedAppsPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
-      "The app list permission was denied, so installed apps cannot be listed. Please grant it manually in system settings.",
-    ),
+    "installedAppsPermissionDeniedMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "The app list permission was denied, so installed apps cannot be listed. Please grant it manually in system settings.",
+        ),
     "installedAppsPermissionDesc": MessageLookupByLibrary.simpleMessage(
       "This system hides the installed app list until the permission is granted. Authorize it to configure the per-app proxy.",
     ),
@@ -1435,6 +1436,72 @@ class MessageLookup extends MessageLookupByLibrary {
     "systemProxy": MessageLookupByLibrary.simpleMessage("System proxy"),
     "tab": MessageLookupByLibrary.simpleMessage("Tab"),
     "tabAnimation": MessageLookupByLibrary.simpleMessage("Tab animation"),
+    "tailscaleAddresses": MessageLookupByLibrary.simpleMessage(
+      "Tailscale addresses",
+    ),
+    "tailscaleAuthKey": MessageLookupByLibrary.simpleMessage(
+      "Sign in with Auth Key",
+    ),
+    "tailscaleBrowserLogin": MessageLookupByLibrary.simpleMessage(
+      "Sign in with browser",
+    ),
+    "tailscaleConnected": MessageLookupByLibrary.simpleMessage(
+      "Connected to tailnet",
+    ),
+    "tailscaleConnecting": MessageLookupByLibrary.simpleMessage("Connecting…"),
+    "tailscaleConnection": MessageLookupByLibrary.simpleMessage("Connection"),
+    "tailscaleControlServer": MessageLookupByLibrary.simpleMessage(
+      "Control server",
+    ),
+    "tailscaleDevices": MessageLookupByLibrary.simpleMessage("Tailnet devices"),
+    "tailscaleDisabled": MessageLookupByLibrary.simpleMessage("Disabled"),
+    "tailscaleEnable": MessageLookupByLibrary.simpleMessage("Enable Tailscale"),
+    "tailscaleExitNode": MessageLookupByLibrary.simpleMessage("Exit node"),
+    "tailscaleExitNodeHint": MessageLookupByLibrary.simpleMessage(
+      "Traffic that reaches the final rule uses the selected exit node.",
+    ),
+    "tailscaleHostname": MessageLookupByLibrary.simpleMessage("Device name"),
+    "tailscaleInvalidHostname": MessageLookupByLibrary.simpleMessage(
+      "Use 1–63 letters, numbers, or hyphens, starting and ending with a letter or number.",
+    ),
+    "tailscaleInvalidUrl": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid HTTPS server URL",
+    ),
+    "tailscaleLoginPending": MessageLookupByLibrary.simpleMessage(
+      "Waiting for a sign-in link. Check the network and try again.",
+    ),
+    "tailscaleLogout": MessageLookupByLibrary.simpleMessage("Sign out"),
+    "tailscaleLogoutDescription": MessageLookupByLibrary.simpleMessage(
+      "This device will disconnect from the tailnet.",
+    ),
+    "tailscaleMachineName": MessageLookupByLibrary.simpleMessage(
+      "Name in Tailnet",
+    ),
+    "tailscaleNeedsApproval": MessageLookupByLibrary.simpleMessage(
+      "Waiting for device approval",
+    ),
+    "tailscaleNeedsLogin": MessageLookupByLibrary.simpleMessage(
+      "Sign-in required",
+    ),
+    "tailscaleNoDevices": MessageLookupByLibrary.simpleMessage(
+      "No visible devices",
+    ),
+    "tailscaleNoExitNode": MessageLookupByLibrary.simpleMessage("None"),
+    "tailscaleOffline": MessageLookupByLibrary.simpleMessage("Offline"),
+    "tailscaleOnline": MessageLookupByLibrary.simpleMessage("Online"),
+    "tailscalePolicyConflict": MessageLookupByLibrary.simpleMessage(
+      "The profile already defines a TAILSCALE policy",
+    ),
+    "tailscaleRequestFailed": MessageLookupByLibrary.simpleMessage(
+      "Could not complete the Tailscale request",
+    ),
+    "tailscaleRouteModeHint": MessageLookupByLibrary.simpleMessage(
+      "Tailnet traffic follows these settings when the VPN is on in Rule mode.",
+    ),
+    "tailscaleRouting": MessageLookupByLibrary.simpleMessage("Routing"),
+    "tailscaleSubnetRoutes": MessageLookupByLibrary.simpleMessage(
+      "Accept advertised subnet routes",
+    ),
     "tapToAuthorize": MessageLookupByLibrary.simpleMessage("Tap to authorize"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP concurrent"),
     "testInterval": MessageLookupByLibrary.simpleMessage("Test interval"),

@@ -36,6 +36,36 @@ class GoBuilder {
   String get _corePath => p.join(rootDir, config.coreDir);
   String get _outputPath => p.join(rootDir, config.outputDir);
 
+  String get _tailscaleOverlaySource =>
+      p.join(_corePath, 'overlays', 'tailscale_local.go.src');
+
+  String? _prepareOverlay(Target target) {
+    if (target.goos != 'openharmony') return null;
+    final directory = Directory(
+      p.join(rootDir, '.dart_tool', 'setup_build_cache'),
+    )..createSync(recursive: true);
+    final file = File(p.join(directory.path, 'openharmony-go-overlay.json'));
+    final contents = jsonEncode({
+      'Replace': {
+        p.absolute(
+          p.join(
+            _corePath,
+            'Clash.Meta',
+            'adapter',
+            'outbound',
+            'harmonylink_tailscale.go',
+          ),
+        ): p.absolute(
+          _tailscaleOverlaySource,
+        ),
+      },
+    });
+    if (!file.existsSync() || file.readAsStringSync() != contents) {
+      file.writeAsStringSync(contents);
+    }
+    return file.absolute.path;
+  }
+
   String _resolveCcAndroid(Target target) {
     final toolchain = androidToolchain;
     if (toolchain == null) {
@@ -74,9 +104,10 @@ class GoBuilder {
         : '${config.coreName}${target.executableExtension}';
     final outFile = p.join(outDir, fileName);
 
+    final overlay = _prepareOverlay(target);
     return cache.run(
       key: '${target.platformDir}-${target.goarch}-core',
-      fingerprint: () => _calculateFingerprint(target),
+      fingerprint: () => _calculateFingerprint(target, overlay),
       primaryOutput: outFile,
       notice: notice,
       build: () async {
@@ -94,7 +125,7 @@ class GoBuilder {
         try {
           await runCommandStream(
             'go',
-            _buildArguments(target, outFile: staged),
+            _buildArguments(target, outFile: staged, overlay: overlay),
             workingDirectory: _corePath,
             environment: env,
           );
@@ -166,15 +197,23 @@ class GoBuilder {
             .join(' ')
       : config.goLdflags;
 
-  List<String> _buildArguments(Target target, {String? outFile}) => [
+  List<String> _buildArguments(
+    Target target, {
+    String? outFile,
+    String? overlay,
+  }) => [
     'build',
+    if (overlay != null) '-overlay=$overlay',
     '-ldflags=${_ldflags(target)}',
     '-tags=${config.tags}',
     if (target.isLib) '-buildmode=c-shared',
     if (outFile != null) ...['-o', outFile],
   ];
 
-  Future<Fingerprint> _calculateFingerprint(Target target) async {
+  Future<Fingerprint> _calculateFingerprint(
+    Target target,
+    String? overlay,
+  ) async {
     final env = _buildEnvironment(target);
     final builder = FingerprintBuilder(rootDir: rootDir)
       ..addValue('cache_schema', BuildCache.schemaVersion)
@@ -215,7 +254,8 @@ class GoBuilder {
     final goEnv = jsonDecode((goEnvResult.stdout as String).trim());
     builder.addValue('go_env', goEnv);
 
-    final inputs = _resolveGoInputs(env);
+    final inputs = _resolveGoInputs(env, overlay);
+    if (overlay != null) inputs.add(_tailscaleOverlaySource);
     final goWork = (goEnv as Map<String, dynamic>)['GOWORK'];
     if (goWork is String && goWork.isNotEmpty && goWork != 'off') {
       inputs.add(goWork);
@@ -237,12 +277,23 @@ class GoBuilder {
     return builder.finishWithInputs();
   }
 
-  Set<String> _resolveGoInputs(Map<String, String> environment) {
+  Set<String> _resolveGoInputs(
+    Map<String, String> environment,
+    String? overlay,
+  ) {
     const template =
         r'''{{range .GoFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .CgoFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .CFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .CXXFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .MFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .HFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .FFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .SFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .SwigFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .SwigCXXFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .SysoFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{range .EmbedFiles}}{{$.Dir}}/{{.}}{{"\n"}}{{end}}{{with .Module}}{{if .GoMod}}{{.GoMod}}{{"\n"}}{{end}}{{end}}''';
     final result = runCommand(
       'go',
-      ['list', '-deps', '-tags=${config.tags}', '-f', template, '.'],
+      [
+        'list',
+        if (overlay != null) '-overlay=$overlay',
+        '-deps',
+        '-tags=${config.tags}',
+        '-f',
+        template,
+        '.',
+      ],
       workingDirectory: _corePath,
       environment: environment,
     );

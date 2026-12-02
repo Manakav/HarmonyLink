@@ -29,6 +29,38 @@ void main() {
     addTearDown(() => navigationPort = null);
   });
 
+  test(
+    'Tailscale is a primary navigation item on HarmonyOS at both widths',
+    () {
+      final items = Navigation(isOhos: true).getItems(hasProxies: true);
+      for (final mode in [
+        NavigationItemMode.mobile,
+        NavigationItemMode.desktop,
+      ]) {
+        final labels = [
+          for (final item in items)
+            if (item.modes.contains(mode)) item.label,
+        ];
+        expect(
+          labels,
+          containsAllInOrder([PageLabel.tailscale, PageLabel.tools]),
+        );
+        expect(
+          labels.where((label) => label == PageLabel.tailscale),
+          hasLength(1),
+        );
+      }
+      final tailscale = items.singleWhere(
+        (item) => item.label == PageLabel.tailscale,
+      );
+      expect(tailscale.modes, isNot(contains(NavigationItemMode.more)));
+      expect(
+        Navigation(isOhos: false).getItems().map((item) => item.label),
+        isNot(contains(PageLabel.tailscale)),
+      );
+    },
+  );
+
   testWidgets('initial desktop layout does not animate mobile navigation out', (
     tester,
   ) async {

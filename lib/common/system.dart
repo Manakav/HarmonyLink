@@ -18,6 +18,7 @@ typedef ProcessRunner =
 class System {
   static System? _instance;
   bool _isTV = false;
+  String? _ohosDeviceName;
 
   @visibleForTesting
   ProcessRunner runProcess = Process.run;
@@ -43,8 +44,18 @@ class System {
 
   bool get isTV => _isTV;
 
+  String? get ohosDeviceName => _ohosDeviceName;
+
   Future<int> init() async {
     final deviceInfo = await DeviceInfoPlugin().deviceInfo;
+    if (deviceInfo case OhosDeviceInfo(
+      :final marketName,
+      :final productModel,
+    )) {
+      _ohosDeviceName = RegExp('[a-zA-Z0-9]').hasMatch(marketName)
+          ? marketName
+          : productModel;
+    }
     _isTV = switch (deviceInfo) {
       AndroidDeviceInfo(:final systemFeatures) => systemFeatures.any(
         const {

@@ -89,13 +89,15 @@ export default class VpnExtAbility extends VpnExtensionAbility {
   onCreate(want: Want): void {
     this.vpnConnection = vpnExtension.createVpnConnection(this.context)
     this.networkManager = new NetworkManager()
+    this.networkManager.subscribe(updateDns).catch(() => {})
   }
 
   onDestroy(): void {
-    (this.vpnId ? stopTun() : Promise.resolve()).finally(() => {
+    this.networkManager?.unsubscribe().catch(() => {})
+    const tunnelStopped = this.vpnId ? stopTun() : Promise.resolve()
+    tunnelStopped.finally(() => {
       this.vpnConnection?.destroy().then(() => {
         this.vpnId = undefined
-        this.networkManager?.unsubscribe()
       })
     })
   }
@@ -253,7 +255,6 @@ export default class VpnExtAbility extends VpnExtensionAbility {
             throw new Error('Core rejected the TUN file descriptor')
           }
           this.vpnId = vpnId
-          this.networkManager?.subscribe(updateDns)
           this.runTime = runTime !== 0 ? runTime : Date.now()
         })
       }).catch((err: Error) => {
@@ -263,7 +264,6 @@ export default class VpnExtAbility extends VpnExtensionAbility {
       })
     } else {
       this.vpnId = undefined
-      this.networkManager?.subscribe(updateDns)
       this.runTime = runTime !== 0 ? runTime : Date.now()
       this.sendResult(remote, this.runTime)
     }
@@ -273,7 +273,6 @@ export default class VpnExtAbility extends VpnExtensionAbility {
     (this.vpnId ? stopTun() : Promise.resolve()).then(() => {
       this.vpnConnection?.destroy().then(() => {
         this.vpnId = undefined
-        this.networkManager?.unsubscribe()
         this.runTime = 0
         this.sendResult(remote, this.runTime)
       })

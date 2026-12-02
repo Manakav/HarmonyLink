@@ -236,6 +236,7 @@ class InputDialog extends StatefulWidget {
   final FormFieldValidator<String>? validator;
   final AutovalidateMode? autovalidateMode;
   final bool? obscureText;
+  final bool singleLine;
   final int? maxLength;
   final List<TextInputFormatter>? inputFormatters;
   final TextInputType? keyboardType;
@@ -249,6 +250,7 @@ class InputDialog extends StatefulWidget {
     this.hintText,
     this.validator,
     this.obscureText,
+    this.singleLine = false,
     this.labelText,
     this.maxLength,
     this.inputFormatters,
@@ -331,7 +333,8 @@ class _InputDialogState extends State<InputDialog> {
               inputFormatters: widget.inputFormatters,
               obscureText: widget.obscureText ?? false,
               keyboardType: widget.keyboardType ?? TextInputType.url,
-              maxLines: widget.obscureText == true ? 1 : 5,
+              textInputAction: widget.singleLine ? TextInputAction.done : null,
+              maxLines: widget.obscureText == true || widget.singleLine ? 1 : 5,
               minLines: 1,
               controller: _textController,
               onFieldSubmitted: (_) {

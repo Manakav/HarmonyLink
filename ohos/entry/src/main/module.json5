@@ -40,15 +40,7 @@
             ],
             "uris": [
               {
-                "scheme": "clash",
-                "host": "install-config"
-              },
-              {
-                "scheme": "clashmeta",
-                "host": "install-config"
-              },
-              {
-                "scheme": "flclash",
+                "scheme": "harmonylink",
                 "host": "install-config"
               }
             ]

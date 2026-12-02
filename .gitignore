@@ -62,6 +62,11 @@ docs/
 /android/core/**/jniLibs/
 
 # OpenHarmony
+/.signing/
+/ohos/.signing/
+/ohos/**/*.p12
+/ohos/**/*.p7b
+/ohos/**/*.hap
 /ohos/**/libs/
 /ohos/**/includes/
 

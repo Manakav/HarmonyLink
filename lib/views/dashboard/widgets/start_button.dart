@@ -183,10 +183,7 @@ class _StartButtonState extends ConsumerState<StartButton>
 
   @override
   Widget build(BuildContext context) {
-    final hasProfile = ref.watch(
-      profilesProvider.select((state) => state.isNotEmpty),
-    );
-    if (!hasProfile) {
+    if (!ref.watch(vpnControlVisibleProvider)) {
       return Container();
     }
     final isStart = ref.watch(isStartProvider);

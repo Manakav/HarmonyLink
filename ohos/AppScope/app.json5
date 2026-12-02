@@ -1,7 +1,7 @@
 {
   "app": {
-    "bundleName": "com.follow.clash",
-    "vendor": "example",
+    "bundleName": "com.manakav.harmonylink",
+    "vendor": "HarmonyLink",
     "versionCode": 1000000,
     "versionName": "1.0.0",
     "icon": "$media:layered_image",

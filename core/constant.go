@@ -15,6 +15,7 @@ import (
 type InitParams struct {
 	HomeDir string `json:"home-dir"`
 	Version int    `json:"version"`
+	DeviceName string `json:"device-name,omitempty"`
 }
 
 type SetupParams struct {
@@ -149,6 +150,7 @@ const (
 	getTrafficMethod               CoreMethod = "getTraffic"
 	getTotalTrafficMethod          CoreMethod = "getTotalTraffic"
 	resetTrafficMethod             CoreMethod = "resetTraffic"
+	tailscaleMethod                CoreMethod = "tailscale"
 	asyncTestDelayMethod           CoreMethod = "asyncTestDelay"
 	probeMethod                    CoreMethod = "probe"
 	outboundIpMethod               CoreMethod = "outboundIp"

@@ -25,7 +25,7 @@ export default class ServicePlugin implements FlutterPlugin, MethodCallHandler {
   }
 
   onAttachedToEngine(binding: FlutterPluginBinding): void {
-    this.channel = new MethodChannel(binding.getBinaryMessenger(), 'com.follow.clash/service')
+    this.channel = new MethodChannel(binding.getBinaryMessenger(), 'com.manakav.harmonylink/service')
     this.channel.setMethodCallHandler(this)
   }
 

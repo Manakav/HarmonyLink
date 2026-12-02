@@ -17,7 +17,9 @@ class App {
   Function()? onPackagesChanged;
 
   App._internal() {
-    methodChannel = const MethodChannel('$packageName/app');
+    methodChannel = MethodChannel(
+      system.isOhos ? '$harmonyPackageName/app' : '$packageName/app',
+    );
     methodChannel.setMethodCallHandler((call) async {
       switch (call.method) {
         case 'exit':
@@ -75,6 +77,14 @@ class App {
 
   Future<bool?> requestNotificationsPermission() async {
     return methodChannel.invokeMethod<bool>('requestNotificationsPermission');
+  }
+
+  Future<bool> openTailscaleLogin(Uri url) async {
+    return await methodChannel.invokeMethod<bool>(
+          'openTailscaleLogin',
+          url.toString(),
+        ) ??
+        false;
   }
 
   Future<bool> openFile(String path) async {

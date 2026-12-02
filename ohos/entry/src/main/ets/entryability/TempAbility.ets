@@ -144,7 +144,12 @@ export default class TempAbility extends UIAbility {
   }
 
   private handleQuickSetup(remote: rpc.RemoteObject): Promise<rpc.RequestResult> {
-    const initParams = { 'home-dir': this.context.getApplicationContext().filesDir, 'version': deviceInfo.sdkApiVersion } as Record<string, string|number>
+    const deviceName = /[a-zA-Z0-9]/.test(deviceInfo.marketName) ? deviceInfo.marketName : deviceInfo.productModel
+    const initParams: Record<string, string | number> = {
+      'home-dir': this.context.getApplicationContext().filesDir,
+      'version': deviceInfo.sdkApiVersion,
+      'device-name': deviceName,
+    }
     const setupParams = globalState.state.setupParams
     const callbackStub = new CallbackStub('quickSetup', (data: string | Uint8Array) => { console.log(`Call quickSetup <= ${data}`) })
     return this.sender.send(remote, RPCType.quickSetup, JSON.stringify(setupParams), (send: rpc.MessageSequence) => {

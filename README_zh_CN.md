@@ -1,130 +1,32 @@
-<div align="center">
+# HarmonyLink
 
-<img src="assets/images/icon.png" alt="FlClash" width="88">
+[English](README.md) · [版本发布](https://github.com/Manakav/HarmonyLink/releases)
 
-# FlClash
+HarmonyLink 是基于 [FlClash](https://github.com/chen08209/FlClash) 和 [FlClash-ohos 移植版](https://github.com/tljk/FlClash-ohos) 的鸿蒙客户端。本分支构建 ARM64 鸿蒙应用，包名为 `com.manakav.harmonylink`。
 
-基于 ClashMeta 的多平台代理客户端，简单易用，开源无广告。
+- 从 **Tailscale** 一级页面登录、设置设备名、查看设备，并配置子网路由和出口节点。
+- 在规则模式下，同一个鸿蒙 VPN 会话可同时访问 Tailnet IP、MagicDNS 和普通网站。仅使用 Tailscale 时可以直接启动 VPN。
+- 应用支持导入 Clash 订阅。也可使用 `harmonylink://install-config?url=<编码后的订阅链接>` 导入。
 
-[English](README.md) · **简体中文**
+## 获取预览版
 
-[![Release](https://img.shields.io/github/v/release/tljk/FlClash-ohos?style=flat-square&label=release)](https://github.com/tljk/FlClash-ohos/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/tljk/FlClash-ohos/total?style=flat-square&logo=github)](https://github.com/tljk/FlClash-ohos/releases)
-[![License](https://img.shields.io/github/license/tljk/FlClash-ohos?style=flat-square)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-channel-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/FlClash_ohos)
-
-[官网](https://chen08209.github.io/FlClash/zh/) · [下载](#下载) · [更新日志](CHANGELOG.md) · [从源码构建](#从源码构建)
-
-</div>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="snapshots/preview-dark.png">
-    <img alt="FlClash 在 MacBook 与手机上的仪表盘" src="snapshots/preview.png" width="92%">
-  </picture>
-</p>
-
-## 功能
-
-- **一个应用覆盖 Android、Windows、macOS 和 Linux**，桌面端同时提供 x64 与 ARM64 版本。
-- **mihomo（Clash.Meta）内核**：规则分流、代理组、延迟测试、系统代理与 TUN 模式。
-- **配置管理**：通过订阅链接或文件导入配置，内置编辑器，支持覆写脚本以及自定义规则、代理和代理组。
-- **实时查看**连接、请求、DNS 查询和日志。
-- **Material You 设计**：支持动态取色、浅色与深色主题，布局随屏幕从手机到桌面自适应。
-- **备份与恢复**：通过 WebDAV 或本地文件。
-- **平台细节**：Android 上有快捷设置磁贴、分应用代理和 Android TV 支持；桌面端有托盘菜单和全局快捷键。
-- **开源无广告**，以 GPL-3.0 协议发布。
-
-## 下载
-
-从 [GitHub Releases](https://github.com/tljk/FlClash-ohos/releases/latest) 获取最新版本，或打开
-[官网](https://chen08209.github.io/FlClash/zh/#download)，它会自动为你的设备选好安装包。
-
-| 平台 | 安装包 | 说明 |
-| --- | --- | --- |
-| Android | `arm64-v8a`、`armeabi-v7a`、`x86_64` 三种 APK | 绝大多数手机选 `arm64-v8a`。也可以通过下方的 F-Droid 仓库安装。 |
-| Windows 10 及以上 | 安装版（`.exe`）或便携版（`.zip`），分 x64 与 ARM64 | 骁龙等 ARM 架构笔记本选 ARM64。 |
-| macOS 12 及以上 | Apple Silicon 与 Intel 两种 DMG | 也可以通过 Homebrew 安装。 |
-| Linux | `.deb`、`.rpm` 和 AppImage，分 x64 与 ARM64 | 托盘依赖见下方说明。 |
-
-<p>
-  <a href="https://chen08209.github.io/FlClash-fdroid-repo/repo?fingerprint=789D6D32668712EF7672F9E58DEEB15FBD6DCEEC5AE7A4371EA72F2AAE8A12FD"><img alt="Get it on F-Droid" src="snapshots/get-it-on-fdroid.svg" height="56"></a>
-  <a href="https://github.com/tljk/FlClash-ohos/releases/latest"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" height="56"></a>
-</p>
-
-**Homebrew**
-
-```bash
-brew tap chen08209/tap
-brew install --cask flclash
-```
-
-**Linux 托盘图标**
-
-`.deb` 安装包会自动安装所需依赖。使用 AppImage 或 `.rpm` 时，需要先安装 AyatanaAppIndicator 库，托盘图标才能显示：
-
-```bash
-sudo apt-get install libayatana-appindicator3-1   # Debian 与 Ubuntu
-sudo dnf install libayatana-appindicator-gtk3     # Fedora
-```
-
-## 使用
-
-**通过链接导入配置。** 打开下面格式的链接，即可把订阅导入 FlClash。`clashmeta://` 和 `flclash://` 开头的链接同样可用。
-
-```text
-clash://install-config?url=<经过 URL 编码的订阅链接>
-```
-
-**Android 自动化。** Tasker、MacroDroid 等应用可以用下面的 Action 启动 Activity，从而启动、停止或切换代理：
-
-```text
-com.follow.clash.action.START
-com.follow.clash.action.STOP
-com.follow.clash.action.TOGGLE
-```
-
-在电脑上也可以通过 adb 触发：
-
-```bash
-adb shell am start -a com.follow.clash.action.TOGGLE
-```
+首版发布提供开发用的未签名 ARM64 HAP。请在 DevEco Studio 中使用自己的调试签名为测试设备签名后安装。发布页同时提供校验值和对应源码。MatePad Edge（HarmonyOS API 26）已验证应用启动、VPN 启停、登录、设备改名及 Tailnet IP 和 MagicDNS 访问。
 
 ## 从源码构建
 
-需要 [Flutter](https://docs.flutter.dev/get-started/install) 3.47（正式版构建使用 3.47.4）、[Go](https://go.dev/dl/) 1.26，
-以及通过 rustup 安装的 [Rust](https://rustup.rs/)。桌面端需要在对应系统上构建，Android 在任意系统上都能构建。
+构建使用 Flutter OHOS 3.47.7 预览版、DevEco HarmonyOS SDK 26.0.0.821、JDK 21、[OpenHarmony Go 工具链](https://github.com/DreamistW/go-ohos-port) Go 1.27.3 和 Rust 1.98.1。Rust 需安装 `aarch64-unknown-linux-ohos` target。将 `DEVECO_SDK_HOME` 指向已安装的 SDK，并将 Flutter、Go 和 Rust 加入 `PATH`。
 
-```bash
-git clone --recursive https://github.com/tljk/FlClash-ohos.git
-cd FlClash
+```sh
+git clone --branch harmonyos --recurse-submodules https://github.com/Manakav/HarmonyLink.git
+cd HarmonyLink
 flutter pub get
-dart setup.dart android   # 或 windows、macos、linux
+dart setup.dart ohos --arch arm64 --targets hap --env stable
 ```
 
-安装包输出到 `dist/`。Go 内核和 Rust 库会在 Flutter 构建过程中一并编译。
+未签名 HAP 输出至 `dist/`。签名配置、私钥及设备凭据应存放在源码树之外。
 
-| 平台 | 额外依赖 |
-| --- | --- |
-| Android | 带 NDK 的 Android SDK。加上 `--arch arm64` 可以只构建单个 ABI。 |
-| Windows | 编译内核用的 GCC（MinGW-w64），以及打包安装程序用的 [Inno Setup](https://jrsoftware.org/isinfo.php) 6。 |
-| macOS | Xcode 与 Node.js。脚本会通过 npm 安装 `appdmg`。 |
-| Linux | Debian 或 Ubuntu。脚本会用 apt 安装构建所需的软件包，并下载 `appimagetool`。 |
+## 来源与许可证
 
-其余选项可以运行 `dart setup.dart --help` 查看，例如用 `--targets` 只构建部分安装包格式。
+鸿蒙适配以 [FlClash-ohos 的 `07356ea5`](https://github.com/tljk/FlClash-ohos/commit/07356ea5fcb827cf807935f0b1c246563b4f89a5) 为基线。`core/Clash.Meta` 子模块锁定到 [Mihomo 适配提交](https://github.com/tljk/Clash.Meta/tree/70527a30343262cb7ffcf776ae8f99cd58b6f9db)。HarmonyLink 在本分支加入独立的应用标识、品牌及 Tailscale 功能。
 
-## 支持
-
-给仓库点一个 Star 是支持项目最简单的方式。问题讨论和更新通知请关注 [Telegram 频道](https://t.me/FlClash_ohos)，
-Bug 与功能建议请提交到 [GitHub Issues](https://github.com/tljk/FlClash-ohos/issues)。
-
-<a href="https://star-history.com/#tljk/FlClash-ohos&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=tljk/FlClash-ohos&type=Date&theme=dark">
-    <img alt="Star history" src="https://api.star-history.com/svg?repos=tljk/FlClash-ohos&type=Date" width="640">
-  </picture>
-</a>
-
-## 许可证
-
-FlClash 以 [GPL-3.0 协议](LICENSE)发布。
+HarmonyLink 按 [GNU GPL v3](LICENSE) 发布。第三方许可及版权声明随源码和锁定的依赖保留。

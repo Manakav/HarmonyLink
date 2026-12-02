@@ -1,12 +1,16 @@
 import 'package:fl_clash/common/app_ports.dart';
+import 'package:fl_clash/common/system.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/icons/app_glyphs.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/views/tailscale.dart';
 import 'package:fl_clash/views/views.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Navigation implements NavigationPort {
-  static Navigation? _instance;
+  Navigation({bool? isOhos}) : _isOhos = isOhos ?? system.isOhos;
+
+  final bool _isOhos;
 
   @override
   List<NavigationItem> getItems({
@@ -72,6 +76,12 @@ class Navigation implements NavigationPort {
             ? [NavigationItemMode.desktop, NavigationItemMode.more]
             : [],
       ),
+      if (_isOhos)
+        NavigationItem(
+          glyph: AppGlyphs.link,
+          label: PageLabel.tailscale,
+          builder: (_) => const TailscaleView(),
+        ),
       NavigationItem(
         glyph: AppGlyphs.tools,
         label: PageLabel.tools,
@@ -79,13 +89,6 @@ class Navigation implements NavigationPort {
         modes: [NavigationItemMode.desktop, NavigationItemMode.mobile],
       ),
     ];
-  }
-
-  Navigation._internal();
-
-  factory Navigation() {
-    _instance ??= Navigation._internal();
-    return _instance!;
   }
 }
 

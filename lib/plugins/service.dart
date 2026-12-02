@@ -37,7 +37,9 @@ class Service {
   }
 
   Service._internal() {
-    methodChannel = const MethodChannel('$packageName/service');
+    methodChannel = MethodChannel(
+      system.isOhos ? '$harmonyPackageName/service' : '$packageName/service',
+    );
     methodChannel.setMethodCallHandler((call) async {
       switch (call.method) {
         case 'event':

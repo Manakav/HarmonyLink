@@ -17,6 +17,46 @@ final _viewSizeOverride = viewSizeProvider.overrideWithBuild(
 );
 
 void main() {
+  testWidgets('single-line input submits with the keyboard action', (
+    tester,
+  ) async {
+    String? submitted;
+
+    await tester.pumpWidget(
+      TestApp(
+        overrides: [_viewSizeOverride],
+        child: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async {
+                submitted = await showDialog<String>(
+                  context: context,
+                  builder: (context) => const InputDialog(
+                    title: 'Device name',
+                    value: '',
+                    singleLine: true,
+                  ),
+                );
+              },
+              child: const Text('Rename'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Rename'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), 'harmonylink-tablet');
+    final input = tester.widget<EditableText>(find.byType(EditableText));
+    expect(input.maxLines, 1);
+    expect(input.textInputAction, TextInputAction.done);
+
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(submitted, 'harmonylink-tablet');
+    expect(find.byType(InputDialog), findsNothing);
+  });
+
   testWidgets('ListItem.toggle toggles when tapping the row', (tester) async {
     bool? changedValue;
 

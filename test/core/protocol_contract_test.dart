@@ -164,6 +164,23 @@ void main() {
     expect(call.toJson(), isNot(contains('data')));
   });
 
+  test('core initializes with an optional device name', () async {
+    final handler = _RecordingCoreHandler();
+    await handler.init(
+      const InitParams(
+        homeDir: '/tmp/flclash',
+        version: 26,
+        deviceName: 'HUAWEI MatePad Edge',
+      ),
+    );
+    expect(
+      handler.calls[CoreMethod.initClash],
+      containsPair('device-name', 'HUAWEI MatePad Edge'),
+    );
+    await handler.init(const InitParams(homeDir: '/tmp/flclash', version: 26));
+    expect(handler.calls[CoreMethod.initClash], isNot(contains('device-name')));
+  });
+
   test('core interface sends structured request parameters', () async {
     final handler = _RecordingCoreHandler();
 

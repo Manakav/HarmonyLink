@@ -6,6 +6,7 @@ import 'package:fl_clash/core/core.dart';
 import 'package:fl_clash/core/interface.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/models/tailscale.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:path/path.dart';
@@ -85,7 +86,13 @@ class CoreController {
     await ensureHomeDir();
     await initGeo();
     final homeDirPath = await appPath.homeDirPath;
-    return _interface.init(InitParams(homeDir: homeDirPath, version: version));
+    return _interface.init(
+      InitParams(
+        homeDir: homeDirPath,
+        version: version,
+        deviceName: system.ohosDeviceName,
+      ),
+    );
   }
 
   FutureOr<bool> get isInit => _interface.isInit;
@@ -217,6 +224,27 @@ class CoreController {
 
   Future<Delay?> getDelay(String url, String proxyName) async {
     return _interface.asyncTestDelay(url, proxyName);
+  }
+
+  Future<TailscaleStatus?> manageTailscale(
+    TailscaleAction action, {
+    TailscaleSettings? settings,
+    String? authKey,
+  }) async {
+    final data = await _interface.invokeMethod<Map<String, dynamic>>(
+      method: CoreMethod.tailscale,
+      arguments: {
+        'action': action.name,
+        'settings': ?settings?.toJson(),
+        'authKey': ?authKey,
+      },
+      timeout: switch (action) {
+        TailscaleAction.status => const Duration(seconds: 5),
+        TailscaleAction.configure => const Duration(seconds: 45),
+        _ => const Duration(seconds: 12),
+      },
+    );
+    return data == null ? null : TailscaleStatus.fromJson(data);
   }
 
   Future<ProbeResult?> probe(ProbeParams params) => _interface.probe(params);

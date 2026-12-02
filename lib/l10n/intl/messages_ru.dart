@@ -756,9 +756,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "inputRuleContent": MessageLookupByLibrary.simpleMessage(
       "Введите содержимое правила",
     ),
-    "installedAppsPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
-      "Разрешение на список приложений отклонено, поэтому установленные приложения недоступны. Предоставьте его вручную в системных настройках.",
-    ),
+    "installedAppsPermissionDeniedMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "Разрешение на список приложений отклонено, поэтому установленные приложения недоступны. Предоставьте его вручную в системных настройках.",
+        ),
     "installedAppsPermissionDesc": MessageLookupByLibrary.simpleMessage(
       "Эта система не выдаёт список установленных приложений без разрешения. Предоставьте его, чтобы настроить прокси для отдельных приложений.",
     ),
@@ -1512,6 +1513,76 @@ class MessageLookup extends MessageLookupByLibrary {
     "systemProxy": MessageLookupByLibrary.simpleMessage("Системный прокси"),
     "tab": MessageLookupByLibrary.simpleMessage("Вкладки"),
     "tabAnimation": MessageLookupByLibrary.simpleMessage("Анимация вкладок"),
+    "tailscaleAddresses": MessageLookupByLibrary.simpleMessage(
+      "Адреса Tailscale",
+    ),
+    "tailscaleAuthKey": MessageLookupByLibrary.simpleMessage(
+      "Войти с ключом авторизации",
+    ),
+    "tailscaleBrowserLogin": MessageLookupByLibrary.simpleMessage(
+      "Войти через браузер",
+    ),
+    "tailscaleConnected": MessageLookupByLibrary.simpleMessage(
+      "Подключено к Tailnet",
+    ),
+    "tailscaleConnecting": MessageLookupByLibrary.simpleMessage("Подключение…"),
+    "tailscaleConnection": MessageLookupByLibrary.simpleMessage("Подключение"),
+    "tailscaleControlServer": MessageLookupByLibrary.simpleMessage(
+      "Сервер управления",
+    ),
+    "tailscaleDevices": MessageLookupByLibrary.simpleMessage(
+      "Устройства Tailnet",
+    ),
+    "tailscaleDisabled": MessageLookupByLibrary.simpleMessage("Выключено"),
+    "tailscaleEnable": MessageLookupByLibrary.simpleMessage(
+      "Включить Tailscale",
+    ),
+    "tailscaleExitNode": MessageLookupByLibrary.simpleMessage("Выходной узел"),
+    "tailscaleExitNodeHint": MessageLookupByLibrary.simpleMessage(
+      "Трафик, дошедший до последнего правила, идёт через выбранный узел.",
+    ),
+    "tailscaleHostname": MessageLookupByLibrary.simpleMessage("Имя устройства"),
+    "tailscaleInvalidHostname": MessageLookupByLibrary.simpleMessage(
+      "Используйте от 1 до 63 латинских букв, цифр или дефисов. Начинайте и заканчивайте буквой или цифрой.",
+    ),
+    "tailscaleInvalidUrl": MessageLookupByLibrary.simpleMessage(
+      "Введите действительный HTTPS-адрес сервера",
+    ),
+    "tailscaleLoginPending": MessageLookupByLibrary.simpleMessage(
+      "Ссылка для входа ещё не получена. Проверьте сеть и повторите попытку.",
+    ),
+    "tailscaleLogout": MessageLookupByLibrary.simpleMessage("Выйти"),
+    "tailscaleLogoutDescription": MessageLookupByLibrary.simpleMessage(
+      "Устройство будет отключено от Tailnet.",
+    ),
+    "tailscaleMachineName": MessageLookupByLibrary.simpleMessage(
+      "Имя в Tailnet",
+    ),
+    "tailscaleNeedsApproval": MessageLookupByLibrary.simpleMessage(
+      "Ожидание одобрения устройства",
+    ),
+    "tailscaleNeedsLogin": MessageLookupByLibrary.simpleMessage(
+      "Требуется вход",
+    ),
+    "tailscaleNoDevices": MessageLookupByLibrary.simpleMessage(
+      "Нет видимых устройств",
+    ),
+    "tailscaleNoExitNode": MessageLookupByLibrary.simpleMessage("Нет"),
+    "tailscaleOffline": MessageLookupByLibrary.simpleMessage("Не в сети"),
+    "tailscaleOnline": MessageLookupByLibrary.simpleMessage("В сети"),
+    "tailscalePolicyConflict": MessageLookupByLibrary.simpleMessage(
+      "Профиль уже содержит политику TAILSCALE",
+    ),
+    "tailscaleRequestFailed": MessageLookupByLibrary.simpleMessage(
+      "Не удалось выполнить запрос Tailscale",
+    ),
+    "tailscaleRouteModeHint": MessageLookupByLibrary.simpleMessage(
+      "Применяется при включённом VPN в режиме правил.",
+    ),
+    "tailscaleRouting": MessageLookupByLibrary.simpleMessage("Маршрутизация"),
+    "tailscaleSubnetRoutes": MessageLookupByLibrary.simpleMessage(
+      "Принимать объявленные маршруты подсетей",
+    ),
     "tapToAuthorize": MessageLookupByLibrary.simpleMessage(
       "Нажмите, чтобы разрешить",
     ),

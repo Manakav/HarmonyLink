@@ -24,7 +24,7 @@ export default class AppPlugin implements FlutterPlugin, MethodCallHandler {
   }
 
   onAttachedToEngine(binding: FlutterPluginBinding): void {
-    this.channel = new MethodChannel(binding.getBinaryMessenger(), 'com.follow.clash/app')
+    this.channel = new MethodChannel(binding.getBinaryMessenger(), 'com.manakav.harmonylink/app')
     this.channel.setMethodCallHandler(this)
   }
 
@@ -34,8 +34,23 @@ export default class AppPlugin implements FlutterPlugin, MethodCallHandler {
     }
   }
 
+  private openTailscaleLogin(uri: string, result: MethodResult): void {
+    if (!uri.startsWith('https://')) {
+      result.success(false)
+      return
+    }
+    this.parent.context.startAbility({
+      action: 'ohos.want.action.viewData',
+      entities: ['entity.system.browsable'],
+      uri,
+    }).then(() => result.success(true)).catch(() => result.success(false))
+  }
+
   onMethodCall(call: MethodCall, result: MethodResult): void {
     switch (call.method) {
+      case 'openTailscaleLogin':
+        this.openTailscaleLogin(call.args as string, result)
+        break
       case 'moveTaskToBack':
         this.parent.handleMoveTaskToBack(result)
         break

@@ -418,13 +418,19 @@ func applyConfig(params *SetupParams) error {
 		cfg = fallback
 	}
 
+	applyParsedConfig(cfg, *params)
+	return err
+}
+
+func applyParsedConfig(cfg *config.Config, params SetupParams) {
+	appliedSetupParams = params
+	prepareTailscaleConfig(cfg)
 	currentConfig = cfg
 	hub.ApplyConfig(cfg)
 	patchSelectGroup(params.SelectedMap)
 	bumpRouteEpoch()
 	updateListeners(cfg)
 	reconcileGeoUpdater()
-	return err
 }
 
 func UnmarshalJson(data []byte, v any) error {

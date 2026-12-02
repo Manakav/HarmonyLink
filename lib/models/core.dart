@@ -65,6 +65,7 @@ abstract class InitParams with _$InitParams {
   const factory InitParams({
     @JsonKey(name: 'home-dir') required String homeDir,
     required int version,
+    @JsonKey(name: 'device-name', includeIfNull: false) String? deviceName,
   }) = _InitParams;
 
   factory InitParams.fromJson(Map<String, Object?> json) =>

@@ -42,6 +42,7 @@ enum CoreMethod {
   clearEffect,
   updateDns,
   watchRoute,
+  tailscale,
 }
 
 class CoreMethodCall {

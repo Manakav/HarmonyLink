@@ -525,6 +525,48 @@ void main() {
     expect(five.right, size.width - 21);
   });
 
+  testWidgets('Tailscale remains selectable in a narrow five-tab dock', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    int? selected;
+
+    await tester.pumpWidget(
+      TestApp(
+        child: Scaffold(
+          body: Align(
+            alignment: Alignment.bottomCenter,
+            child: NavigationDock(
+              destinations: [
+                for (final label in [
+                  'Home',
+                  'Proxies',
+                  'Profiles',
+                  'Tailscale',
+                  'Tools',
+                ])
+                  NavigationDockDestination(
+                    glyph: AppGlyphs.link,
+                    label: label,
+                  ),
+              ],
+              selectedIndex: 0,
+              onSelected: (index) => selected = index,
+              trailing: const SizedBox(width: 62),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Tailscale'));
+    await tester.pump();
+    expect(selected, 3);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a long label shrinks to fit, then ellipsizes behind a tooltip', (
     tester,
   ) async {

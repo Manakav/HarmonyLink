@@ -167,6 +167,9 @@ func withoutArguments(handle func(response MethodResponse)) methodHandler {
 }
 
 var methodHandlers = map[CoreMethod]methodHandler{
+	tailscaleMethod: func(call *MethodCall, response MethodResponse) {
+		manageTailscaleMethod(call, response)
+	},
 	initClashMethod: withArguments(func(params *InitParams, response MethodResponse) {
 		response.success(handleInitClash(params))
 	}),

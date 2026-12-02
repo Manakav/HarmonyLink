@@ -1,0 +1,32 @@
+//go:build with_gvisor && !no_tailscale
+
+package outbound
+
+import (
+	"context"
+	"net/netip"
+
+	"github.com/metacubex/mihomo/component/resolver"
+
+	"github.com/metacubex/tailscale/client/local"
+)
+
+func (t *Tailscale) HarmonyLinkLocalClient(ctx context.Context) (*local.Client, error) {
+	if err := t.ensureStarted(ctx); err != nil {
+		return nil, err
+	}
+	return t.server.LocalClient()
+}
+
+func (t *Tailscale) HarmonyLinkConfigure() {
+	t.server.UserLogf = func(string, ...any) {}
+	t.server.Logf = func(string, ...any) {}
+	profileLookup := t.server.LookupHook
+	t.server.LookupHook = func(ctx context.Context, host string) ([]netip.Addr, error) {
+		ips, err := resolver.LookupIPWithResolver(ctx, host, resolver.SystemResolver)
+		if err == nil && len(ips) != 0 {
+			return ips, nil
+		}
+		return profileLookup(ctx, host)
+	}
+}

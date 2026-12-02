@@ -181,9 +181,7 @@ class _DashboardViewState extends ConsumerState<DashboardView>
   @override
   Widget build(BuildContext context) {
     final dashboardState = ref.watch(dashboardStateProvider);
-    final hasProfile = ref.watch(
-      profilesProvider.select((state) => state.isNotEmpty),
-    );
+    final showVpnControl = ref.watch(vpnControlVisibleProvider);
     final spacing = cardSpacing;
     final children = [
       ...dashboardState.dashboardWidgets
@@ -196,7 +194,7 @@ class _DashboardViewState extends ConsumerState<DashboardView>
       (isEdit) => CommonScaffold(
         title: context.appLocalizations.dashboard,
         actions: _buildActions(isEdit),
-        floatingActionButton: hasProfile ? const StartButton() : null,
+        floatingActionButton: showVpnControl ? const StartButton() : null,
         body: Align(
           alignment: Alignment.topCenter,
           // SingleChildScrollView snaps a bounce back to its edge whenever a

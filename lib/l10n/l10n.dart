@@ -6502,6 +6502,301 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Connection`
+  String get tailscaleConnection {
+    return Intl.message(
+      'Connection',
+      name: 'tailscaleConnection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enable Tailscale`
+  String get tailscaleEnable {
+    return Intl.message(
+      'Enable Tailscale',
+      name: 'tailscaleEnable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Disabled`
+  String get tailscaleDisabled {
+    return Intl.message(
+      'Disabled',
+      name: 'tailscaleDisabled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connecting…`
+  String get tailscaleConnecting {
+    return Intl.message(
+      'Connecting…',
+      name: 'tailscaleConnecting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connected to tailnet`
+  String get tailscaleConnected {
+    return Intl.message(
+      'Connected to tailnet',
+      name: 'tailscaleConnected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign-in required`
+  String get tailscaleNeedsLogin {
+    return Intl.message(
+      'Sign-in required',
+      name: 'tailscaleNeedsLogin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for device approval`
+  String get tailscaleNeedsApproval {
+    return Intl.message(
+      'Waiting for device approval',
+      name: 'tailscaleNeedsApproval',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not complete the Tailscale request`
+  String get tailscaleRequestFailed {
+    return Intl.message(
+      'Could not complete the Tailscale request',
+      name: 'tailscaleRequestFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The profile already defines a TAILSCALE policy`
+  String get tailscalePolicyConflict {
+    return Intl.message(
+      'The profile already defines a TAILSCALE policy',
+      name: 'tailscalePolicyConflict',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Device name`
+  String get tailscaleHostname {
+    return Intl.message(
+      'Device name',
+      name: 'tailscaleHostname',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name in Tailnet`
+  String get tailscaleMachineName {
+    return Intl.message(
+      'Name in Tailnet',
+      name: 'tailscaleMachineName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use 1–63 letters, numbers, or hyphens, starting and ending with a letter or number.`
+  String get tailscaleInvalidHostname {
+    return Intl.message(
+      'Use 1–63 letters, numbers, or hyphens, starting and ending with a letter or number.',
+      name: 'tailscaleInvalidHostname',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tailscale addresses`
+  String get tailscaleAddresses {
+    return Intl.message(
+      'Tailscale addresses',
+      name: 'tailscaleAddresses',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in with browser`
+  String get tailscaleBrowserLogin {
+    return Intl.message(
+      'Sign in with browser',
+      name: 'tailscaleBrowserLogin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in with Auth Key`
+  String get tailscaleAuthKey {
+    return Intl.message(
+      'Sign in with Auth Key',
+      name: 'tailscaleAuthKey',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign out`
+  String get tailscaleLogout {
+    return Intl.message(
+      'Sign out',
+      name: 'tailscaleLogout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This device will disconnect from the tailnet.`
+  String get tailscaleLogoutDescription {
+    return Intl.message(
+      'This device will disconnect from the tailnet.',
+      name: 'tailscaleLogoutDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Routing`
+  String get tailscaleRouting {
+    return Intl.message(
+      'Routing',
+      name: 'tailscaleRouting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Control server`
+  String get tailscaleControlServer {
+    return Intl.message(
+      'Control server',
+      name: 'tailscaleControlServer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid HTTPS server URL`
+  String get tailscaleInvalidUrl {
+    return Intl.message(
+      'Enter a valid HTTPS server URL',
+      name: 'tailscaleInvalidUrl',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accept advertised subnet routes`
+  String get tailscaleSubnetRoutes {
+    return Intl.message(
+      'Accept advertised subnet routes',
+      name: 'tailscaleSubnetRoutes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tailnet traffic follows these settings when the VPN is on in Rule mode.`
+  String get tailscaleRouteModeHint {
+    return Intl.message(
+      'Tailnet traffic follows these settings when the VPN is on in Rule mode.',
+      name: 'tailscaleRouteModeHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tailnet devices`
+  String get tailscaleDevices {
+    return Intl.message(
+      'Tailnet devices',
+      name: 'tailscaleDevices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No visible devices`
+  String get tailscaleNoDevices {
+    return Intl.message(
+      'No visible devices',
+      name: 'tailscaleNoDevices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Online`
+  String get tailscaleOnline {
+    return Intl.message('Online', name: 'tailscaleOnline', desc: '', args: []);
+  }
+
+  /// `Offline`
+  String get tailscaleOffline {
+    return Intl.message(
+      'Offline',
+      name: 'tailscaleOffline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `None`
+  String get tailscaleNoExitNode {
+    return Intl.message(
+      'None',
+      name: 'tailscaleNoExitNode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Exit node`
+  String get tailscaleExitNode {
+    return Intl.message(
+      'Exit node',
+      name: 'tailscaleExitNode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for a sign-in link. Check the network and try again.`
+  String get tailscaleLoginPending {
+    return Intl.message(
+      'Waiting for a sign-in link. Check the network and try again.',
+      name: 'tailscaleLoginPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Traffic that reaches the final rule uses the selected exit node.`
+  String get tailscaleExitNodeHint {
+    return Intl.message(
+      'Traffic that reaches the final rule uses the selected exit node.',
+      name: 'tailscaleExitNodeHint',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {
